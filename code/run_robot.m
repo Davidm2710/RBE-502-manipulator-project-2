@@ -11,14 +11,11 @@ addpath(fullfile(course,'Communication_Code'),'-begin');
 init_libraries;
 assert(strcmp(which('Robot'),fullfile(course,'Communication_Code','Robot.m')), ...
     'Wrong Robot class on MATLAB path.');
-assert(strcmp(input('Verify position-mode robot, support, clearance, and power cutoff. Type MOVE: ','s'),'MOVE'), ...
-    'Cancelled.');
 robot = Robot();
 cleanup = onCleanup(@() stop_and_close(robot));
 assert(all(reg(robot,1,11)==3), ...
     'Unexpected motor mode.');
 assert(robot.motor2_offset==0 && robot.motor3_offset==0,'Verify motor offsets.');
-% Use the more restrictive of software and motor limits.
 c.limit_mA = min(c.limit_mA,2.69*reg(robot,2,38).');
 c.low = max(c.low,deg2rad((reg(robot,4,52).'-2048)*360/4096+5));
 c.high = min(c.high,deg2rad((reg(robot,4,48).'-2048)*360/4096-5));
