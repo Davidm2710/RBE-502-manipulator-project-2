@@ -11,11 +11,11 @@ c.qd = [0.50; -0.35; 0.30; 0.15];
 c.duration = 10;
 c.Ts = 0.04; 
 c.Kp = diag([25 49 121 100]);
-c.Kd = diag([10 12 20 20]); % damp ratio = kd/sqrt(kp) j1 and 4 are crit 2 and 3 are slightly under 
+c.Kd = diag([10 12 20 20]); % damp ratio = kd/(2(sqrt(kp))) j1 and 4 are crit 2 and 3 are slightly under 
 
 c.rho = 0.5;
 c.epsilon = 0.005;
-c.alpha = 1.20;
+c.inertiaScale = 1.20;
 
 H = [zeros(4), eye(4);
      -c.Kp,    -c.Kd];
