@@ -7,7 +7,7 @@ Kd = 20*eye(4);
 tau = workspace_controller(q,dq,[pc;xd(4)], ...
     [dpc;dxd(4)],[a;ddxd(4)],c.p,c.pf,Kp,Kd);
 
-[~,J]=workspace_kinematics(q,dq,c.p);
+[~,J]=Ja_fun(q,dq,c.p);
 tau=tau-J(1:3,:).'*fext;
 
 y=[pc-xd(1:3);dpc-dxd(1:3)];

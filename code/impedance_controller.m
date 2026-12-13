@@ -1,6 +1,6 @@
 function tau = impedance_controller(q,dq,xd,dxd,ddxd,c,D)
 % Torque-level impedance.
-[x,J,Jdot]=workspace_kinematics(q,dq,c.p);
+[x,J,Jdot]=Ja_fun(q,dq,c.p);
 assert(rcond(J)>1e-8,'Workspace Jacobian singular.');
 B=J\eye(4);
 M=M_fun(q,c.p); C=C_fun(q,dq,c.p); G=G_fun(q,c.p);

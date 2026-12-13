@@ -5,7 +5,7 @@ A=simulate_interaction(3,'A',c,0.01,D);
 B=simulate_interaction(3,'B',c,0.01,D);
 A_high_10ms=simulate_interaction(3,'A',c,0.01,Dhigh);
 A_high_1ms=simulate_interaction(3,'A',c,0.001,Dhigh);
-[~,J]=workspace_kinematics(c.qd,zeros(4,1),c.p); Bmat=J\eye(4);
+[~,J]=Ja_fun(c.qd,zeros(4,1),c.p); Bmat=J\eye(4);
 Mt=Bmat.'*M_fun(c.qd,c.p)*Bmat;
 disp('Apparent inertia at qd:'); disp(Mt);
 disp('Damping modal rates eig(Mt\\Dhigh) (1/s):'); disp(eig(Mt\Dhigh));

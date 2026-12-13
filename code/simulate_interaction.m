@@ -20,7 +20,7 @@ n = 10; h = Ts/n;
 
 for k = 1:N
     % Control action at the current state
-    [x,J] = workspace_kinematics(q(:,k),q_dot(:,k),c.p);
+    [x,J] = Ja_fun(q(:,k),q_dot(:,k),c.p);
     [xd,dxd,ddxd] = reference(t(k),scenario,c);
     fext = external_force(t(k),x,scenario);
     s.x(:,k) = x; s.xd(:,k) = xd; s.f(:,k) = fext;
@@ -77,7 +77,7 @@ end
 function dx = plant(t,x,tau,c,scenario)
 % Course forward dynamics with the added external torque Jp'*fext.
 q = x(1:4); dq = x(5:8);
-[pose,J] = workspace_kinematics(q,dq,c.p);
+[pose,J] = Ja_fun(q,dq,c.p);
 fext = external_force(t,pose,scenario);
 dx = [dq;
     M_fun(q,c.p) \ (tau + J(1:3,:).'*fext ...
