@@ -16,7 +16,6 @@ function [tau,w,v,z] = robust_controller(q,dq,c)
     % Robust correction direction
     z = D.'*c.Q*xi;
 
-    % Robust correction with smoothing near zero
     w = c.rho*z/max(norm(z),c.epsilon);
 
     % Robot dynamics
@@ -24,7 +23,6 @@ function [tau,w,v,z] = robust_controller(q,dq,c)
     C = C_fun(q,dq,c.p);
     G = G_fun(q,c.p);
 
-    % Desired-velocity friction compensation
     dq_des = zeros(4,1);
     F = ViscousFriction_fun(dq_des,c.pf);
 
